@@ -2,7 +2,7 @@
 duplikate-pruefen.py — doppelte Produkte im Zwergenladen finden
 ================================================================
 
-STAND 2026-12-10
+STAND 2026-12-10b (läuft mit alter und neuer API-Version)
 
 Liest ALLE Produkte (aktiv, Entwurf, archiviert) und sucht Gruppen, die
 wahrscheinlich dasselbe Produkt sind:
@@ -48,17 +48,21 @@ SEITE = 50
 PAUSE = 0.3
 AEHNLICH = 0.95          # Schwelle für „fast gleicher Titel" (Tippfehler)
 
-QUERY = """
+# Je nach API-Version von shopify_http heißt das Feld „barcode" (bis 2026-07)
+# oder „barcodes" (neuere Versionen). Das Skript probiert beide.
+QUERY_ALT = """
 query($cursor: String) {
   products(first: %d, after: $cursor, sortKey: ID) {
     pageInfo { hasNextPage endCursor }
     nodes {
       id title handle status vendor createdAt totalInventory
-      variants(first: 30) { nodes { sku price barcodes(first: 3) { nodes { value } } } }
+      variants(first: 30) { nodes { sku price barcode } }
     }
   }
 }
 """ % SEITE
+QUERY_NEU = QUERY_ALT.replace("price barcode }", "price barcodes(first: 3) { nodes { value } } }")
+QUERY = [QUERY_ALT]
 
 # Wörter, die beim Titelvergleich nicht zählen (Herstellernamen, Füllwörter)
 STOPP = {"und", "mit", "aus", "fur", "fuer", "fr", "der", "die", "das", "von", "in",
@@ -85,10 +89,13 @@ def titel_norm(titel, hersteller):
 
 def seite_holen(cursor):
     for versuch in range(6):
-        antwort = shopify_http.execute(QUERY, {"cursor": cursor})
-        fehler = antwort.get("_error", "")
+        antwort = shopify_http.execute(QUERY[0], {"cursor": cursor})
+        fehler = str(antwort.get("_error", ""))
         if not fehler:
             return antwort["products"]
+        if "barcode" in fehler and QUERY[0] is QUERY_ALT:
+            QUERY[0] = QUERY_NEU          # neuere API-Version: auf „barcodes" umschalten
+            continue
         if "THROTTLED" in fehler.upper() and versuch < 5:
             time.sleep(2 ** versuch)
             continue
@@ -107,6 +114,14 @@ def holen():
         time.sleep(PAUSE)
     print()
     return alle
+
+
+def barcodes_von(variante):
+    if "barcodes" in variante:
+        werte = [b["value"] for b in variante["barcodes"]["nodes"]]
+    else:
+        werte = [variante.get("barcode")]
+    return [w.strip() for w in werte if w and w.strip()]
 
 
 class Gruppen:
@@ -141,8 +156,7 @@ def analysieren(produkte):
     for p in produkte:
         pid = p["id"]
         p["_norm"] = titel_norm(p["title"], p["vendor"])
-        p["_eans"] = sorted({b["value"].strip() for v in p["variants"]["nodes"]
-                             for b in v["barcodes"]["nodes"] if b["value"] and b["value"].strip()})
+        p["_eans"] = sorted({e for v in p["variants"]["nodes"] for e in barcodes_von(v)})
         p["_skus"] = sorted({(v["sku"] or "").strip() for v in p["variants"]["nodes"] if (v["sku"] or "").strip()})
         for e in p["_eans"]:
             nach_ean[e].append(pid)
