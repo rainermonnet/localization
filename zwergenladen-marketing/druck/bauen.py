@@ -78,7 +78,9 @@ def marken():
         "__GEMAELDE__": gemaelde_uri(),
         # Streifen aus Wand und Boden des Gemaeldes, fuer die grossen Flaechen
         # der Schaufenstertafel.
-        "__TEXWAND__": textur(0.66, 1.00, 0.04, 0.56, 1700, 1400),
+        # x .74–1.00 / y .08–.34 ist der einzige Ausschnitt ohne Flecken:
+        # Streuung 5,5 statt 7,7–9,2, dunkelster Wert 152 statt 93.
+        "__TEXWAND__": textur(0.74, 1.00, 0.08, 0.34, 1500, 1100),
         "__TEXBODEN__": textur(0.58, 1.00, 0.88, 0.99, 1700, 240),
         "__QR__": bild_uri(ZWERGE / "qr-zwergenladen.png", 888),
         "__BARCODE__": "data:image/svg+xml;base64,"
