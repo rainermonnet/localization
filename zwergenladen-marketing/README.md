@@ -26,6 +26,7 @@ Zwergenbilder © Barbara Monnet
 | `druck/visitenkarte-einzeln.pdf` | 85 × 55 mm + 2 mm Beschnitt, zweiseitig, Ecken gerundet r = 3 mm. |
 | `druck/visitenkarte-2auf1.pdf` | Dasselbe Format, darauf zwei Karten zu 85 × 27,5 mm zum Selbertrennen. S. 1 beide Vorderseiten, S. 2 beide Rückseiten. |
 | `druck/gutschein.pdf` | 95 × 95 mm + 2 mm Beschnitt, zweiseitig, Ecken gerundet r = 5 mm, Code-128-Barcode. |
+| `druck/schaufenstertafel.pdf` | A2 hoch, 420 × 594 mm + 3 mm Beschnitt. Zwei Seiten mit unterschiedlichen Öffnungszeiten — vor dem Bestellen eine löschen. |
 | `druck/flagge.pdf` | Zwei Aufstellerflaggen, Entwurf im Maßstab 1:10 für 60 × 200 cm. |
 
 ## Druckdateien neu bauen

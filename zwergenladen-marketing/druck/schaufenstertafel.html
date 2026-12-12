@@ -1,0 +1,147 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Zwergenladen — Schaufenstertafel</title>
+<style>
+@font-face{font-family:'Mulish';src:url(data:font/woff2;base64,__MULISH__) format('woff2');font-weight:300 1000;font-style:normal}
+/* Endformat A2 hoch, 420 × 594 mm, ringsum 3 mm Beschnitt.
+   Gedacht für den Druck auf 5 mm Hartschaum oder als Plakat hinter Glas.
+   Zwei Seiten mit unterschiedlichen Öffnungszeiten — vor dem Bestellen die
+   nicht zutreffende Seite löschen. Maßstabsgetreu auch auf A3 druckbar. */
+@page{size:426mm 600mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Mulish',sans-serif;color:#23211D;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.tafel{position:relative;width:426mm;height:600mm;overflow:hidden;background:#F7F6F3;
+  page-break-after:always;break-after:page}
+.tafel:last-child{page-break-after:auto;break-after:auto}
+
+/* ---------- Obere Hälfte: die gemalte Wand ---------- */
+.wand{position:absolute;left:0;right:0;top:0;height:318mm;background:#C8C7C6;
+  background-image:url(__TEXWAND__);background-size:cover;background-position:center 30%}
+/* Der Horizont: dieselbe Linie wie auf Karte, Gutschein und Flagge. */
+.boden{position:absolute;left:0;right:0;top:318mm;height:24mm;background:#F3390A;
+  background-image:url(__TEXBODEN__);background-size:cover}
+
+.zwerg{position:absolute;left:52mm;bottom:274mm;height:148mm;width:auto}
+
+.marke{position:absolute;left:196mm;right:36mm;top:76mm;text-align:right}
+.marke .wort{font-weight:900;font-size:50pt;letter-spacing:-.04em;line-height:.98;
+  color:#363C42;white-space:nowrap}
+.marke .dach{font-weight:700;font-size:13pt;letter-spacing:.055em;color:#5A6068;
+  margin-top:8mm;white-space:nowrap}
+.marke .claim{font-weight:900;font-size:23pt;letter-spacing:-.03em;line-height:1.12;
+  color:#23211D;margin-top:14mm}
+
+/* ---------- Untere Hälfte: die Information ---------- */
+.info{position:absolute;left:36mm;right:36mm;top:364mm;bottom:28mm;
+  display:flex;flex-direction:column}
+
+.label{font-weight:900;font-size:12.5pt;letter-spacing:.18em;color:#5A6068}
+.regel{height:1.4mm;background:#F3390A;margin:5mm 0 9mm;width:34mm}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:3.5mm 0;border-bottom:.35mm solid #DCD9D2;vertical-align:baseline}
+tr:last-child td{border-bottom:none}
+td.tag{font-weight:900;font-size:19pt;letter-spacing:-.01em;width:30mm;color:#363C42}
+td.zeit{font-weight:600;font-size:19pt;letter-spacing:-.005em;text-align:right}
+td.zeit .zu{color:#8D8A83;font-weight:500}
+tr.ruhe td{color:#8D8A83}
+tr.ruhe td.tag{color:#8D8A83}
+
+/* ---------- Anmeldung ---------- */
+.anmeldung{display:flex;align-items:center;gap:13mm;margin-top:11mm;
+  background:#EDEBE5;padding:11mm 13mm;border-radius:1mm}
+.anmeldung img{width:46mm;height:46mm;display:block;flex:none;background:#fff;padding:2.6mm}
+.anmeldung .wortlaut .h{font-weight:900;font-size:19pt;letter-spacing:-.025em;
+  line-height:1.1;color:#363C42}
+.anmeldung .wortlaut p{font-weight:500;font-size:12.5pt;line-height:1.5;margin-top:4mm;
+  color:#3B3833}
+.anmeldung .wortlaut .url{font-weight:800;font-size:12.5pt;color:#23211D;margin-top:3mm}
+
+.fuss{display:flex;justify-content:space-between;align-items:baseline;gap:10mm;
+  margin-top:auto;padding-top:9mm;font-size:11.5pt;line-height:1.5;font-weight:600;color:#3B3833}
+.fuss b{font-weight:900;color:#363C42}
+.fuss .rechts{text-align:right;font-weight:500;color:#6E6A64}
+</style>
+
+<!-- =========== Fassung A: Samstag geschlossen (Stand Entwurf 2026) =========== -->
+<div class="tafel">
+  <div class="wand"></div>
+  <div class="boden"></div>
+  <img class="zwerg" src="__Z4__" alt="">
+  <div class="marke">
+    <div class="wort">Zwergenladen</div>
+    <div class="dach">Aus Freiburg · Mit Sorgfalt ausgewählt</div>
+    <div class="claim">Weniger Spielzeug.<br>Mehr Kind.</div>
+  </div>
+
+  <div class="info">
+    <div class="label">ÖFFNUNGSZEITEN</div>
+    <div class="regel"></div>
+    <table>
+      <tr><td class="tag">Montag</td>      <td class="zeit">10–13.30 &nbsp;·&nbsp; 15–18 Uhr</td></tr>
+      <tr><td class="tag">Dienstag</td>    <td class="zeit">10–13.30 &nbsp;·&nbsp; 15–18 Uhr</td></tr>
+      <tr><td class="tag">Mittwoch</td>    <td class="zeit">10–13.30 Uhr &nbsp;<span class="zu">· nachmittags zu</span></td></tr>
+      <tr><td class="tag">Donnerstag</td>  <td class="zeit">10–13.30 &nbsp;·&nbsp; 15–18 Uhr</td></tr>
+      <tr><td class="tag">Freitag</td>     <td class="zeit">10–13.30 &nbsp;·&nbsp; 15–18 Uhr</td></tr>
+      <tr class="ruhe"><td class="tag">Sa &amp; So</td><td class="zeit">geschlossen</td></tr>
+    </table>
+
+    <div class="anmeldung">
+      <img src="__QR__" alt="">
+      <div class="wortlaut">
+        <div class="h">Online stöbern, hier abholen.</div>
+        <p>Scannen, Kundenkonto anlegen, in Ruhe aussuchen — und das Ausgesuchte
+        liegt bei uns bereit. Dauert zwei Minuten.</p>
+        <div class="url">zwergenladen.info</div>
+      </div>
+    </div>
+
+    <div class="fuss">
+      <div><b>Zwergenladen</b> · Schwimmbadstraße 36 · 79100 Freiburg-Wiehre · Tel. 0761 1376456</div>
+      <div class="rechts">Holz, Wolle, Filz und Papier<br>seit 1998</div>
+    </div>
+  </div>
+</div>
+
+<!-- =========== Fassung B: Samstagvormittag offen (Stand Karte 2023) =========== -->
+<div class="tafel">
+  <div class="wand"></div>
+  <div class="boden"></div>
+  <img class="zwerg" src="__Z4__" alt="">
+  <div class="marke">
+    <div class="wort">Zwergenladen</div>
+    <div class="dach">Aus Freiburg · Mit Sorgfalt ausgewählt</div>
+    <div class="claim">Weniger Spielzeug.<br>Mehr Kind.</div>
+  </div>
+
+  <div class="info">
+    <div class="label">ÖFFNUNGSZEITEN</div>
+    <div class="regel"></div>
+    <table>
+      <tr><td class="tag">Montag</td>      <td class="zeit">10–13.30 &nbsp;·&nbsp; 15–18 Uhr</td></tr>
+      <tr><td class="tag">Dienstag</td>    <td class="zeit">10–13.30 &nbsp;·&nbsp; 15–18 Uhr</td></tr>
+      <tr><td class="tag">Mittwoch</td>    <td class="zeit">10–13.30 Uhr &nbsp;<span class="zu">· nachmittags zu</span></td></tr>
+      <tr><td class="tag">Donnerstag</td>  <td class="zeit">10–13.30 &nbsp;·&nbsp; 15–18 Uhr</td></tr>
+      <tr><td class="tag">Freitag</td>     <td class="zeit">10–13.30 &nbsp;·&nbsp; 15–18 Uhr</td></tr>
+      <tr><td class="tag">Samstag</td>     <td class="zeit">10–13.30 Uhr</td></tr>
+      <tr class="ruhe"><td class="tag">Sonntag</td><td class="zeit">geschlossen</td></tr>
+    </table>
+
+    <div class="anmeldung">
+      <img src="__QR__" alt="">
+      <div class="wortlaut">
+        <div class="h">Online stöbern, hier abholen.</div>
+        <p>Scannen, Kundenkonto anlegen, in Ruhe aussuchen — und das Ausgesuchte
+        liegt bei uns bereit. Dauert zwei Minuten.</p>
+        <div class="url">zwergenladen.info</div>
+      </div>
+    </div>
+
+    <div class="fuss">
+      <div><b>Zwergenladen</b> · Schwimmbadstraße 36 · 79100 Freiburg-Wiehre · Tel. 0761 1376456</div>
+      <div class="rechts">Holz, Wolle, Filz und Papier<br>seit 1998</div>
+    </div>
+  </div>
+</div>

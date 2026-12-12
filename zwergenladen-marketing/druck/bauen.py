@@ -24,7 +24,8 @@ ZWERGE = HIER.parent / "zwerge"
 SCHRIFTEN = HIER.parent / "quelle" / "schriften.json"
 
 VORLAGEN = ["postkarte-vorderseite", "postkarte-rueckseite",
-             "visitenkarte-einzeln", "visitenkarte-2auf1", "gutschein", "flagge"]
+             "visitenkarte-einzeln", "visitenkarte-2auf1", "gutschein",
+             "flagge", "schaufenstertafel"]
 
 
 def bild_uri(pfad, hoehe, qualitaet=90):
@@ -44,6 +45,23 @@ def gemaelde_uri():
     return "data:image/jpeg;base64," + base64.b64encode(puffer.getvalue()).decode()
 
 
+def textur(links, rechts, oben, unten, breite, hoehe):
+    """Schneidet einen Ausschnitt aus dem Gemaelde und skaliert ihn.
+
+    Die gemalte Struktur traegt die grossen Flaechen; eine glatte CSS-Farbe
+    sieht auf einem A2-Bogen leblos aus. Quelle ist der 626-dpi-Scan.
+    Der Ausschnitt muss aus der FIGURENFREIEN rechten Bildhaelfte kommen,
+    sonst geistern die gemalten Zwerge als Muster durch den Hintergrund.
+    """
+    bild = Image.open(ZWERGE / "gemaelde-2012-vorderseite.jpg").convert("RGB")
+    b, h = bild.size
+    aus = bild.crop((int(b * links), int(h * oben), int(b * rechts), int(h * unten)))
+    aus = aus.resize((breite, hoehe), Image.LANCZOS)
+    puffer = io.BytesIO()
+    aus.save(puffer, "JPEG", quality=88, subsampling=0)
+    return "data:image/jpeg;base64," + base64.b64encode(puffer.getvalue()).decode()
+
+
 def marken():
     import code128
 
@@ -58,6 +76,10 @@ def marken():
         # Grenze von 0,25 mm, ab der Handscanner unzuverlaessig werden.
         # Das Gemaelde liegt mit 626 dpi vor; bei 138 mm Breite bleiben 690 dpi.
         "__GEMAELDE__": gemaelde_uri(),
+        # Streifen aus Wand und Boden des Gemaeldes, fuer die grossen Flaechen
+        # der Schaufenstertafel.
+        "__TEXWAND__": textur(0.66, 1.00, 0.04, 0.56, 1700, 1400),
+        "__TEXBODEN__": textur(0.58, 1.00, 0.88, 0.99, 1700, 240),
         "__QR__": bild_uri(ZWERGE / "qr-zwergenladen.png", 888),
         "__BARCODE__": "data:image/svg+xml;base64,"
         + base64.b64encode(code128.svg("ZWERG5AB30", 60, 16).encode()).decode(),
