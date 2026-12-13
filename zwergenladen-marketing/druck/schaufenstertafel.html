@@ -14,56 +14,56 @@ body{font-family:'Mulish',sans-serif;color:#23211D;
 .tafel{position:relative;width:426mm;height:600mm;overflow:hidden;background:#F7F6F3}
 
 /* ---------- Obere Hälfte: die gemalte Wand ---------- */
-.wand{position:absolute;left:0;right:0;top:0;height:300mm;background:#C8C7C6;
+.wand{position:absolute;left:0;right:0;top:0;height:140mm;background:#C8C7C6;
   background-image:url(__TEXWAND__);background-size:cover;background-position:center 30%}
 /* Der Horizont: dieselbe Linie wie auf Karte, Gutschein und Flagge. */
-.boden{position:absolute;left:0;right:0;top:300mm;height:22mm;background:#F3390A;
+.boden{position:absolute;left:0;right:0;top:140mm;height:22mm;background:#F3390A;
   background-image:url(__TEXBODEN__);background-size:cover}
-.zwerg{position:absolute;left:52mm;bottom:290mm;height:148mm;width:auto}
+.zwerg{position:absolute;left:46mm;bottom:450mm;height:100mm;width:auto}
 
-.marke{position:absolute;left:196mm;right:36mm;top:72mm;text-align:right}
+.marke{position:absolute;left:186mm;right:36mm;top:28mm;text-align:right}
 .marke .wort{font-weight:900;font-size:50pt;letter-spacing:-.04em;line-height:.98;
   color:#363C42;white-space:nowrap}
 .marke .dach{font-weight:700;font-size:13pt;letter-spacing:.055em;color:#5A6068;
-  margin-top:8mm;white-space:nowrap}
+  margin-top:6mm;white-space:nowrap}
 .marke .claim{font-weight:900;font-size:23pt;letter-spacing:-.03em;line-height:1.12;
-  color:#23211D;margin-top:13mm}
+  color:#23211D;margin-top:9mm}
 
 /* ---------- Untere Hälfte: die Information ---------- */
-.info{position:absolute;left:36mm;right:36mm;top:344mm;bottom:28mm;
+.info{position:absolute;left:36mm;right:36mm;top:188mm;bottom:28mm;
   display:flex;flex-direction:column}
 
-.label{font-weight:900;font-size:12.5pt;letter-spacing:.18em;color:#5A6068}
-.regel{height:1.4mm;background:#F3390A;margin:5mm 0 8mm;width:34mm}
+.label{font-weight:900;font-size:17pt;letter-spacing:.18em;color:#5A6068}
+.regel{height:2mm;background:#F3390A;margin:6mm 0 10mm;width:46mm}
 
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td{padding:3mm 0;border-bottom:.35mm solid #DCD9D2;vertical-align:baseline}
+td{padding:6.2mm 0;border-bottom:.45mm solid #DCD9D2;vertical-align:baseline}
 tr:last-child td{border-bottom:none}
-td.tag{font-weight:900;font-size:18pt;letter-spacing:-.01em;width:34mm;color:#363C42}
-td.zeit{font-weight:600;font-size:18pt;letter-spacing:-.005em;text-align:right}
+td.tag{font-weight:900;font-size:31pt;letter-spacing:-.015em;width:76mm;color:#363C42}
+td.zeit{font-weight:600;font-size:31pt;letter-spacing:-.01em;text-align:right}
 td.zeit .zu{color:#8D8A83;font-weight:500}
 tr.ruhe td,tr.ruhe td.tag{color:#8D8A83}
 
 /* ---------- Der Kasten für die, die vor verschlossener Tür stehen ---------- */
-.kasten{display:flex;align-items:flex-start;gap:13mm;margin-top:10mm;
-  background:#EDEBE5;padding:11mm 13mm}
-.kasten .qrspalte{flex:none;width:44mm;text-align:center}
-.kasten .qrspalte img{width:44mm;height:44mm;display:block;background:#fff;padding:2.4mm}
-.kasten .qrspalte .bu{font-weight:700;font-size:9.5pt;line-height:1.35;color:#5A6068;
-  margin-top:3mm}
+.kasten{display:flex;align-items:flex-start;gap:18mm;margin-top:14mm;
+  background:#EDEBE5;padding:15mm 17mm}
+.kasten .qrspalte{flex:none;width:80mm;text-align:center}
+.kasten .qrspalte img{width:80mm;height:80mm;display:block;background:#fff;padding:4mm}
+.kasten .qrspalte .bu{font-weight:700;font-size:13pt;line-height:1.35;color:#5A6068;
+  margin-top:5mm}
 .kasten .wortlaut{flex:1;min-width:0}
-.kasten .h{font-weight:900;font-size:18pt;letter-spacing:-.025em;line-height:1.1;
+.kasten .h{font-weight:900;font-size:27pt;letter-spacing:-.028em;line-height:1.08;
   color:#363C42}
-.kasten p{font-weight:500;font-size:12pt;line-height:1.5;margin-top:3.5mm;color:#3B3833}
-.kasten .klein{font-size:9pt;line-height:1.4;color:#6E6A64;margin-top:3mm;font-weight:500}
+.kasten p{font-weight:500;font-size:17pt;line-height:1.45;margin-top:5mm;color:#3B3833}
+.kasten .klein{font-size:11pt;line-height:1.4;color:#6E6A64;margin-top:5mm;font-weight:500}
 
 /* Gestrichelter Rahmen: liest sich als Abschnitt, auch ohne Schere. */
-.code{display:inline-block;margin-top:5mm;padding:3.4mm 7mm;background:#fff;
-  border:.7mm dashed #363C42;font-weight:900;font-size:19pt;letter-spacing:.16em;
+.code{display:inline-block;margin-top:7mm;padding:5mm 11mm;background:#fff;
+  border:1mm dashed #363C42;font-weight:900;font-size:36pt;letter-spacing:.14em;
   color:#363C42}
 
-.fuss{display:flex;justify-content:space-between;align-items:baseline;gap:10mm;
-  margin-top:auto;padding-top:8mm;font-size:11.5pt;line-height:1.5;
+.fuss{display:flex;justify-content:space-between;align-items:baseline;gap:12mm;
+  margin-top:auto;padding-top:11mm;font-size:15pt;line-height:1.5;
   font-weight:600;color:#3B3833}
 .fuss b{font-weight:900;color:#363C42}
 .fuss .rechts{text-align:right;font-weight:500;color:#6E6A64}
