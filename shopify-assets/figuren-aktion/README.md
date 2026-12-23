@@ -20,5 +20,8 @@ Texte stammen aus Leporello und Elternbrief-Beilage. Eigene Ergänzungen (E-Mail
 - Foto der Zeichnung an email@zwergenladen.info mit Bestellnummer
 - „ob eine Figur aufwendiger wird, besprechen wir bei der Abgabe"
 
-Live schalten: Produkt auf Aktiv, Seite auf Sichtbar, Menüpunkt setzen.
-Nach dem 22. Dezember: Produkt auf Entwurf zurück.
+## Stand 2026-12-23
+Bilanz Frist bis 22.12.: 0 Gutscheine verkauft (nur Testbestellung #1774, storniert), 0 Bestellungen mit Kindergarten-Stichwort.
+Auf Wunsch des Nutzers läuft die Aktion dauerhaft weiter: Gutschein bleibt aktiv, Seite bleibt sichtbar.
+Alle Daten (22. Dez., 4. Jan., Mitte Jan.) und die Mengenbegrenzung („nur in begrenzter Zahl") wurden aus Seite, Produktbeschreibung und SEO-Texten entfernt.
+Menüpunkt „Dein Bild als Figur" bleibt vorerst.
