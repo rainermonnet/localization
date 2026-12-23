@@ -9,9 +9,17 @@ STAND 2026-12-23. Gültig (vom Nutzer bestätigt): 4,99 € Versand, ab 50 € f
   `snippets/zw-versandzeile.liquid` neu, `sections/zw-hero-neu.liquid` ergänzt (Zeile unter dem Startbild,
   Texte im Abschnitt „ZW Hero" einstellbar, Ferienhinweis endet automatisch am 2027-01-11).
 
-## Altersfilter: Metafeld custom.mindestalter (779 von 874 Online-Produkten gefüllt)
-Fehler bei Altersangaben unter 3 Jahren, noch nicht korrigiert:
-- Herstellerangabe grapat.eu ab 36 Monate, im Shop 0 oder 1: Murmeln (15-108), Mandala Wabe (18-201),
-  Insekten (19-209), Dein Tag (24-258), Baby Zwerge & Schale (Baby Nins, 18-180)
-- 26 Produkte stehen auf 0, tragen aber selbst das Schlagwort „3+" (Schlagwort „Baby" hat bei der
-  Ableitung gewonnen), 3 weitere stehen auf 1 mit „3+"
+## Altersfilter: Metafeld custom.mindestalter
+
+2026-12-23 korrigiert: 32 Produkte von 0 oder 1 auf 3 gesetzt (Schlagwort „Baby" oder „1+" hatte bei der
+Ableitung gegen „3+" gewonnen, bzw. Herstellerangabe grapat.eu ab 36 Monate).
+- Schlagworte, Texte und SEO nachgezogen nur bei den fünf Grapat-Artikeln: Murmeln, Mandala Wabe, Insekten, Dein Tag,
+  Baby Zwerge & Schale.
+- Übrige 27: Metafeld 3, Schlagworte „Baby"/„1+" und teils „ab Geburt"/„ab 1 Jahr" im Text unverändert.
+- Weiter auf 0: Holly Hase Rassel (15833673433461), Nanchen Rüssel (15556017914229); laut Beschreibung ab Geburt.
+- Grimms Regenbögen (15568319611253, 15838812537205): Text sagt ab 1 Jahr; Herstellerseite nicht lesbar (Bot-Schutz).
+
+Filterleiste „Wie alt ist das Kind?": `../altersfilter/zw-altersfilter.liquid`, in der Theme-Kopie 189015196021 als
+`snippets/zw-altersfilter.liquid`, eingebunden in `sections/main-collection.liquid`. Erscheint erst, wenn der Filter
+„Mindestalter (Jahre)" in der App Search & Discovery eingeschaltet ist. Nur lokal mit Beispieldaten getestet,
+nicht im echten Shop. Produkte ohne Mindestalter (rund 95) fallen bei gewähltem Alter heraus.
