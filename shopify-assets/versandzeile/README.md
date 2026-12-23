@@ -15,7 +15,9 @@ STAND 2026-12-23. Gültig (vom Nutzer bestätigt): 4,99 € Versand, ab 50 € f
 Ableitung gegen „3+" gewonnen, bzw. Herstellerangabe grapat.eu ab 36 Monate).
 - Schlagworte, Texte und SEO nachgezogen nur bei den fünf Grapat-Artikeln: Murmeln, Mandala Wabe, Insekten, Dein Tag,
   Baby Zwerge & Schale.
-- Übrige 27: Metafeld 3, Schlagworte „Baby"/„1+" und teils „ab Geburt"/„ab 1 Jahr" im Text unverändert.
+- 17 weitere (11 Käthe Kruse, 4 Nanchen, Känguru, Pferdezügel): Schlagworte „Baby"/„1+" entfernt, Texte auf „ab 3 Jahren".
+- 8 Mobiles (2 Kraul, 6 Ostheimer): Schlagworte bleiben (Baby-Kategorie), im Text jetzt „Dekoration, kein Spielzeug für
+  Kinder unter 3 Jahren".
 - Weiter auf 0: Holly Hase Rassel (15833673433461), Nanchen Rüssel (15556017914229); laut Beschreibung ab Geburt.
 - Grimms Regenbögen (15568319611253, 15838812537205): Text sagt ab 1 Jahr; Herstellerseite nicht lesbar (Bot-Schutz).
 
